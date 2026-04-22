@@ -1,0 +1,476 @@
+THREATQUILL ANALYZER - VAPT REPORT
+============================================================
+Target: 192.168.153.143
+Generated At: 2026-04-12 09:49:29
+Tools Used: NESSUS
+Total Findings: 34
+Overall Risk: Critical
+
+EXECUTIVE SUMMARY
+------------------------------------------------------------
+The ThreatQuill Analyzer performed a vulnerability assessment on 192.168.153.143 using NESSUS. A total of 34 findings were identified. The overall risk level was assessed as Critical.
+
+SEVERITY SUMMARY
+------------------------------------------------------------
+Critical: 1
+High: 0
+Medium: 2
+Low: 3
+Info: 28
+
+DETAILED FINDINGS
+------------------------------------------------------------
+Finding #1
+Scanner    : NESSUS
+Title      : Traceroute Information
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Traceroute Information
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #2
+Scanner    : NESSUS
+Title      : Target Credential Status by Authentication Protocol - No Credentials Provided
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Target Credential Status by Authentication Protocol - No Credentials Provided
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #3
+Scanner    : NESSUS
+Title      : SSH SHA-1 HMAC Algorithms Enabled
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH SHA-1 HMAC Algorithms Enabled
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #4
+Scanner    : NESSUS
+Title      : SSH Server Type and Version Information
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Server Type and Version Information
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #5
+Scanner    : NESSUS
+Title      : SSH Password Authentication Accepted
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Password Authentication Accepted
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #6
+Scanner    : NESSUS
+Title      : SSH Algorithms and Languages Supported
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Algorithms and Languages Supported
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #7
+Scanner    : NESSUS
+Title      : Shor's Harvest Now Decrypt Later
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Shor's Harvest Now Decrypt Later
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #8
+Scanner    : NESSUS
+Title      : Service Detection (HELP Request)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Service Detection (HELP Request)
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #9
+Scanner    : NESSUS
+Title      : Remote Services Not Using Post-Quantum Ciphers
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Remote Services Not Using Post-Quantum Ciphers
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #10
+Scanner    : NESSUS
+Title      : Patch Report
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Patch Report
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #11
+Scanner    : NESSUS
+Title      : OS Security Patch Assessment Not Available
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : OS Security Patch Assessment Not Available
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #12
+Scanner    : NESSUS
+Title      : OS Identification
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : OS Identification
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #13
+Scanner    : NESSUS
+Title      : OS Fingerprints Detected
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : OS Fingerprints Detected
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #14
+Scanner    : NESSUS
+Title      : OpenSSH Detection
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : OpenSSH Detection
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #15
+Scanner    : NESSUS
+Title      : Network Time Protocol (NTP) Server Detection
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Network Time Protocol (NTP) Server Detection
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #16
+Scanner    : NESSUS
+Title      : Nessus Scan Information
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Nessus Scan Information
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #17
+Scanner    : NESSUS
+Title      : HyperText Transfer Protocol (HTTP) Information
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : HyperText Transfer Protocol (HTTP) Information
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #18
+Scanner    : NESSUS
+Title      : HTTP Server Type and Version
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : HTTP Server Type and Version
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #19
+Scanner    : NESSUS
+Title      : HTTP Methods Allowed (per directory)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : HTTP Methods Allowed (per directory)
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #20
+Scanner    : NESSUS
+Title      : Host Fully Qualified Domain Name (FQDN) Resolution
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Host Fully Qualified Domain Name (FQDN) Resolution
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #21
+Scanner    : NESSUS
+Title      : Device Type
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Device Type
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #22
+Scanner    : NESSUS
+Title      : Common Platform Enumeration (CPE)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Common Platform Enumeration (CPE)
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #23
+Scanner    : NESSUS
+Title      : Backported Security Patch Detection (WWW)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Backported Security Patch Detection (WWW)
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #24
+Scanner    : NESSUS
+Title      : Backported Security Patch Detection (SSH)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Backported Security Patch Detection (SSH)
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #25
+Scanner    : NESSUS
+Title      : Apache HTTP Server Version
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Apache HTTP Server Version
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #26
+Scanner    : NESSUS
+Title      : Apache Banner Linux Distribution Disclosure
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Apache Banner Linux Distribution Disclosure
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #27
+Scanner    : NESSUS
+Title      : Service Detection
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Service Detection
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #28
+Scanner    : NESSUS
+Title      : Nessus SYN scanner
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Nessus SYN scanner
+Severity   : Info
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #29
+Scanner    : NESSUS
+Title      : SSH Weak MAC Algorithms Enabled
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Weak MAC Algorithms Enabled
+Severity   : Low
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #30
+Scanner    : NESSUS
+Title      : SSH Weak Key Exchange Algorithms Enabled
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Weak Key Exchange Algorithms Enabled
+Severity   : Low
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #31
+Scanner    : NESSUS
+Title      : SSH Server CBC Mode Ciphers Enabled
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Server CBC Mode Ciphers Enabled
+Severity   : Low
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #32
+Scanner    : NESSUS
+Title      : SSH Weak Algorithms Supported
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Weak Algorithms Supported
+Severity   : Medium
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #33
+Scanner    : NESSUS
+Title      : SSH Terrapin Prefix Truncation Weakness (CVE-2023-48795)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : SSH Terrapin Prefix Truncation Weakness (CVE-2023-48795)
+Severity   : Medium
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+Finding #34
+Scanner    : NESSUS
+Title      : Canonical Ubuntu Linux SEoL (14.04.x)
+Target     : 192.168.153.143
+Port       : /tcp
+State      : open
+Service    : Canonical Ubuntu Linux SEoL (14.04.x)
+Severity   : Critical
+CVSS       : 
+CVE        : 
+Description: 
+Solution   : 
+------------------------------------------------------------
+
+RECOMMENDATIONS
+------------------------------------------------------------
+1. Patch outdated software and services.
+2. Close unused ports and restrict unnecessary exposure.
+3. Fix weak SSL/TLS configurations if identified.
+4. Apply security headers and harden server configuration.
+5. Re-scan the target after remediation.
+
+CONCLUSION
+------------------------------------------------------------
+The assessment identified vulnerabilities and security weaknesses that should be addressed to improve the overall security posture of the target system.

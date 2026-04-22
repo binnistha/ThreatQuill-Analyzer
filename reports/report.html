@@ -1,0 +1,1162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ThreatQuill Analyzer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            color: #202124;
+        }
+
+        .topbar {
+            background: #22384c;
+            color: white;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .page {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 22px 24px 30px 24px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #222;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #4b6b88;
+            margin-bottom: 18px;
+        }
+
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .summary-box {
+            background: white;
+            border: 1px solid #d9dde3;
+            border-radius: 4px;
+            padding: 14px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #22384c;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #d9dde3;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e6e8ec;
+        }
+
+        .filter-box {
+            border: 1px solid #d9dde3;
+            background: white;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .host-count {
+            font-size: 14px;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            border-top: 1px solid #e6e8ec;
+            padding: 14px;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .summary-table th {
+            background: #f8f9fb;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .host-cell {
+            width: 220px;
+            white-space: nowrap;
+        }
+
+        .bar-wrap {
+            width: 100%;
+            height: 24px;
+            display: flex;
+            overflow: hidden;
+            background: #efefef;
+            border: 1px solid #dfdfdf;
+            border-radius: 3px;
+        }
+
+        .empty-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .seg {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .critical {
+            background: #8d1b3d;
+            color: white;
+        }
+
+        .high {
+            background: #e94b4b;
+            color: white;
+        }
+
+        .medium {
+            background: #f2993a;
+            color: #222;
+        }
+
+        .low {
+            background: #f2c94c;
+            color: #222;
+        }
+
+        .info {
+            background: #5aa9e6;
+            color: #222;
+        }
+
+        .side-card {
+            background: white;
+            border: 1px solid #d9dde3;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .notice {
+            margin: 14px;
+            padding: 12px 14px;
+            background: #f7efd1;
+            border: 1px solid #e8dca9;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .side-section {
+            padding: 14px;
+            border-top: 1px solid #eceff3;
+        }
+
+        .side-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 105px 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: #555;
+        }
+
+        .donut-wrap {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .donut {
+            width: 126px;
+            height: 126px;
+            border-radius: 50%;
+            position: relative;
+            background: conic-gradient(#8d1b3d 0% 1.67%, #e94b4b 1.67% 5.00%, #f2993a 5.00% 45.00%, #f2c94c 45.00% 51.67%, #5aa9e6 51.67% 100%);
+            flex-shrink: 0;
+        }
+
+        .donut::after {
+            content: "";
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: white;
+            position: absolute;
+            left: 32px;
+            top: 32px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .section-title {
+            margin: 24px 0 12px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .detail-table {
+            background: white;
+            border: 1px solid #d9dde3;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .detail-table th,
+        .detail-table td {
+            border-top: 1px solid #e6e8ec;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+            font-size: 13px;
+        }
+
+        .detail-table th {
+            background: #f8f9fb;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            margin-top: 18px;
+            background: white;
+            border: 1px solid #d9dde3;
+            border-radius: 4px;
+            padding: 14px;
+            font-size: 14px;
+        }
+
+        ul {
+            margin: 6px 0 0 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">ThreatQuill Analyzer</div>
+
+    <div class="page">
+        <div class="title">Network Vulnerability Assessment Report</div>
+        <div class="subtitle">Target: 192.168.153.143</div>
+
+        <div class="summary-strip">
+            <div class="summary-box">
+                <div class="summary-label">Total Hosts</div>
+                <div class="summary-value">1</div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-label">Total Findings</div>
+                <div class="summary-value">60</div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-label">Top Threats</div>
+                <div class="summary-value">3</div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-label">Status</div>
+                <div class="summary-value" style="font-size:20px;">Completed</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <div class="filter-row">
+                    <div class="filter-box">Host Summary</div>
+                    <div class="filter-box">Severity Distribution</div>
+                    <div class="host-count">1 Hosts</div>
+                </div>
+
+                <table class="summary-table">
+                    <tr>
+                        <th class="host-cell">Host</th>
+                        <th>Vulnerabilities</th>
+                    </tr>
+                    
+        <tr>
+            <td class="host-cell">192.168.153.143</td>
+            <td>
+                <div class="bar-wrap">
+                    <div class="seg critical" style="width:1.67%;">1</div>
+                    <div class="seg high" style="width:3.33%;">2</div>
+                    <div class="seg medium" style="width:40.00%;">24</div>
+                    <div class="seg low" style="width:6.67%;">4</div>
+                    <div class="seg info" style="width:48.33%;">29</div>
+                </div>
+            </td>
+        </tr>
+        
+                </table>
+            </div>
+
+            <div class="side-card">
+                <div class="notice">
+                    <strong>Notice:</strong> This report presents the latest consolidated findings generated by ThreatQuill Analyzer.
+                </div>
+
+                <div class="side-section">
+                    <div class="side-title">Assessment Details</div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Target:</div>
+                        <div>192.168.153.143</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Status:</div>
+                        <div>Completed</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Modified:</div>
+                        <div>2026-04-20 21:07:28</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Method:</div>
+                        <div>Multi-scanner vulnerability assessment</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">Tools:</div>
+                        <div><ul><li>NESSUS</li><li>NIKTO</li><li>NMAP</li></ul></div>
+                    </div>
+                </div>
+
+                <div class="side-section">
+                    <div class="side-title">Vulnerabilities</div>
+
+                    <div class="donut-wrap">
+                        <div class="donut"></div>
+
+                        <div>
+                            <div class="legend-item"><span class="dot" style="background:#8d1b3d;"></span> Critical (1)</div>
+                            <div class="legend-item"><span class="dot" style="background:#e94b4b;"></span> High (2)</div>
+                            <div class="legend-item"><span class="dot" style="background:#f2993a;"></span> Medium (24)</div>
+                            <div class="legend-item"><span class="dot" style="background:#f2c94c;"></span> Low (4)</div>
+                            <div class="legend-item"><span class="dot" style="background:#5aa9e6;"></span> Info (29)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Detailed Findings</div>
+
+        <table class="detail-table">
+            <tr>
+                <th>#</th>
+                <th>Scanner</th>
+                <th>Host</th>
+                <th>Port</th>
+                <th>Service</th>
+                <th>State</th>
+                <th>Risk</th>
+                <th>Description</th>
+                <th>Recommendation</th>
+            </tr>
+            
+        <tr>
+            <td>1</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Traceroute Information</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>2</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Target Credential Status by Authentication Protocol - No Credentials Provided</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>3</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH SHA-1 HMAC Algorithms Enabled</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>4</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Server Type and Version Information</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>5</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Password Authentication Accepted</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>6</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Algorithms and Languages Supported</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>7</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Shor's Harvest Now Decrypt Later</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>8</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Service Detection (HELP Request)</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>9</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Remote Services Not Using Post-Quantum Ciphers</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>10</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Patch Report</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>11</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>OS Security Patch Assessment Not Available</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>12</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>OS Identification</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>13</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>OS Fingerprints Detected</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>14</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>OpenSSH Detection</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>15</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Network Time Protocol (NTP) Server Detection</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>16</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Nessus Scan Information</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>17</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>HyperText Transfer Protocol (HTTP) Information</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>18</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>HTTP Server Type and Version</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>19</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>HTTP Methods Allowed (per directory)</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>20</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Host Fully Qualified Domain Name (FQDN) Resolution</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>21</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Device Type</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>22</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Common Platform Enumeration (CPE)</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>23</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Backported Security Patch Detection (WWW)</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>24</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Backported Security Patch Detection (SSH)</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>25</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Apache HTTP Server Version</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>26</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Apache Banner Linux Distribution Disclosure</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>27</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Service Detection</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>28</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Nessus SYN scanner</td>
+            <td>open</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>29</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Weak MAC Algorithms Enabled</td>
+            <td>open</td>
+            <td>Low</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>30</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Weak Key Exchange Algorithms Enabled</td>
+            <td>open</td>
+            <td>Low</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>31</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Server CBC Mode Ciphers Enabled</td>
+            <td>open</td>
+            <td>Low</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>32</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Weak Algorithms Supported</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>33</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>SSH Terrapin Prefix Truncation Weakness (CVE-2023-48795)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>34</td>
+            <td>NESSUS</td>
+            <td>192.168.153.143</td>
+            <td>/tcp</td>
+            <td>Canonical Ubuntu Linux SEoL (14.04.x)</td>
+            <td>open</td>
+            <td>Critical</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>35</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>http</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>36</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>http</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>37</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>38</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>High</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>39</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>40</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>41</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>42</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>43</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>44</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>45</td>
+            <td>NMAP</td>
+            <td>192.168.153.143</td>
+            <td>22/tcp</td>
+            <td>ssh           OpenSSH 10.2p1 Debian 5 (protocol 2.0)</td>
+            <td>open</td>
+            <td>Low</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>46</td>
+            <td>NMAP</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>http          Apache httpd 2.4.66 ((Debian))</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>47</td>
+            <td>NMAP</td>
+            <td>192.168.153.143</td>
+            <td>3389/tcp</td>
+            <td>ms-wbt-server Microsoft Terminal Service</td>
+            <td>open</td>
+            <td>High</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>48</td>
+            <td>NMAP</td>
+            <td>192.168.153.143</td>
+            <td>-/-</td>
+            <td>Service Info</td>
+            <td>info</td>
+            <td>Info</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>49</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>50</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>51</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>52</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>53</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>54</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>55</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>56</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>57</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>58</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>59</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        <tr>
+            <td>60</td>
+            <td>NIKTO</td>
+            <td>192.168.153.143</td>
+            <td>80/tcp</td>
+            <td>Apache/2.4.66 (Debian)</td>
+            <td>open</td>
+            <td>Medium</td>
+            <td>No description available.</td>
+            <td>Review and secure this service.</td>
+        </tr>
+        
+        </table>
+
+        <div class="footer-note">
+            <strong>Conclusion:</strong> Prioritize Critical and High findings first, then continue with Medium and Low issues. This report provides a host-based overview together with detailed vulnerability information.
+        </div>
+    </div>
+</body>
+</html>

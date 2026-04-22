@@ -1,0 +1,632 @@
+{
+    "project_name": "ThreatQuill Analyzer",
+    "report_title": "Network Vulnerability Assessment Report",
+    "target": "192.168.153.143",
+    "scan_date": "2026-04-20 21:07:28",
+    "tools_used": [
+        "NESSUS",
+        "NIKTO",
+        "NMAP"
+    ],
+    "total_findings": 60,
+    "total_hosts": 1,
+    "severity_summary": {
+        "Critical": 1,
+        "High": 2,
+        "Medium": 24,
+        "Low": 4,
+        "Info": 29
+    },
+    "host_summary": {
+        "192.168.153.143": {
+            "Critical": 1,
+            "High": 2,
+            "Medium": 24,
+            "Low": 4,
+            "Info": 29,
+            "total": 60
+        }
+    },
+    "findings": [
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Traceroute Information",
+            "risk_level": "Info",
+            "finding": "Traceroute Information"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Target Credential Status by Authentication Protocol - No Credentials Provided",
+            "risk_level": "Info",
+            "finding": "Target Credential Status by Authentication Protocol - No Credentials Provided"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH SHA-1 HMAC Algorithms Enabled",
+            "risk_level": "Info",
+            "finding": "SSH SHA-1 HMAC Algorithms Enabled"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Server Type and Version Information",
+            "risk_level": "Info",
+            "finding": "SSH Server Type and Version Information"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Password Authentication Accepted",
+            "risk_level": "Info",
+            "finding": "SSH Password Authentication Accepted"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Algorithms and Languages Supported",
+            "risk_level": "Info",
+            "finding": "SSH Algorithms and Languages Supported"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Shor's Harvest Now Decrypt Later",
+            "risk_level": "Info",
+            "finding": "Shor's Harvest Now Decrypt Later"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Service Detection (HELP Request)",
+            "risk_level": "Info",
+            "finding": "Service Detection (HELP Request)"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Remote Services Not Using Post-Quantum Ciphers",
+            "risk_level": "Info",
+            "finding": "Remote Services Not Using Post-Quantum Ciphers"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Patch Report",
+            "risk_level": "Info",
+            "finding": "Patch Report"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "OS Security Patch Assessment Not Available",
+            "risk_level": "Info",
+            "finding": "OS Security Patch Assessment Not Available"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "OS Identification",
+            "risk_level": "Info",
+            "finding": "OS Identification"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "OS Fingerprints Detected",
+            "risk_level": "Info",
+            "finding": "OS Fingerprints Detected"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "OpenSSH Detection",
+            "risk_level": "Info",
+            "finding": "OpenSSH Detection"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Network Time Protocol (NTP) Server Detection",
+            "risk_level": "Info",
+            "finding": "Network Time Protocol (NTP) Server Detection"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Nessus Scan Information",
+            "risk_level": "Info",
+            "finding": "Nessus Scan Information"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "HyperText Transfer Protocol (HTTP) Information",
+            "risk_level": "Info",
+            "finding": "HyperText Transfer Protocol (HTTP) Information"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "HTTP Server Type and Version",
+            "risk_level": "Info",
+            "finding": "HTTP Server Type and Version"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "HTTP Methods Allowed (per directory)",
+            "risk_level": "Info",
+            "finding": "HTTP Methods Allowed (per directory)"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Host Fully Qualified Domain Name (FQDN) Resolution",
+            "risk_level": "Info",
+            "finding": "Host Fully Qualified Domain Name (FQDN) Resolution"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Device Type",
+            "risk_level": "Info",
+            "finding": "Device Type"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Common Platform Enumeration (CPE)",
+            "risk_level": "Info",
+            "finding": "Common Platform Enumeration (CPE)"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Backported Security Patch Detection (WWW)",
+            "risk_level": "Info",
+            "finding": "Backported Security Patch Detection (WWW)"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Backported Security Patch Detection (SSH)",
+            "risk_level": "Info",
+            "finding": "Backported Security Patch Detection (SSH)"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache HTTP Server Version",
+            "risk_level": "Info",
+            "finding": "Apache HTTP Server Version"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache Banner Linux Distribution Disclosure",
+            "risk_level": "Info",
+            "finding": "Apache Banner Linux Distribution Disclosure"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Service Detection",
+            "risk_level": "Info",
+            "finding": "Service Detection"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Nessus SYN scanner",
+            "risk_level": "Info",
+            "finding": "Nessus SYN scanner"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Weak MAC Algorithms Enabled",
+            "risk_level": "Low",
+            "finding": "SSH Weak MAC Algorithms Enabled"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Weak Key Exchange Algorithms Enabled",
+            "risk_level": "Low",
+            "finding": "SSH Weak Key Exchange Algorithms Enabled"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Server CBC Mode Ciphers Enabled",
+            "risk_level": "Low",
+            "finding": "SSH Server CBC Mode Ciphers Enabled"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Weak Algorithms Supported",
+            "risk_level": "Medium",
+            "finding": "SSH Weak Algorithms Supported"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "SSH Terrapin Prefix Truncation Weakness (CVE-2023-48795)",
+            "risk_level": "Medium",
+            "finding": "SSH Terrapin Prefix Truncation Weakness (CVE-2023-48795)"
+        },
+        {
+            "scanner": "NESSUS",
+            "host": "192.168.153.143",
+            "port": "",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Canonical Ubuntu Linux SEoL (14.04.x)",
+            "risk_level": "Critical",
+            "finding": "Canonical Ubuntu Linux SEoL (14.04.x)"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "risk_level": "Medium",
+            "finding": "+ Your Nikto installation is out of date."
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "risk_level": "Medium",
+            "finding": "+ Platform:           Linux/Unix"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ No CGI Directories found (use '-C all' to force check all possible dirs). CGI tests skipped."
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "High",
+            "finding": "+ [999984] /: Server may leak inodes via ETags, header found with file /, inode: 29cf, size: 642d4b7df44cc, mtime: gzip. See: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2003-1418"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [013587] /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [013587] /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [013587] /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [013587] /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [013587] /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [999990] OPTIONS: Allowed HTTP Methods: HEAD, GET, POST, OPTIONS ."
+        },
+        {
+            "scanner": "NMAP",
+            "host": "192.168.153.143",
+            "port": "22",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ssh           OpenSSH 10.2p1 Debian 5 (protocol 2.0)",
+            "risk_level": "Low",
+            "finding": "Port 22/tcp is open (ssh           OpenSSH 10.2p1 Debian 5 (protocol 2.0))"
+        },
+        {
+            "scanner": "NMAP",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http          Apache httpd 2.4.66 ((Debian))",
+            "risk_level": "Medium",
+            "finding": "Port 80/tcp is open (http          Apache httpd 2.4.66 ((Debian)))"
+        },
+        {
+            "scanner": "NMAP",
+            "host": "192.168.153.143",
+            "port": "3389",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ms-wbt-server Microsoft Terminal Service",
+            "risk_level": "High",
+            "finding": "Port 3389/tcp is open (ms-wbt-server Microsoft Terminal Service)"
+        },
+        {
+            "scanner": "NMAP",
+            "host": "192.168.153.143",
+            "port": "-",
+            "protocol": "-",
+            "state": "info",
+            "service": "Service Info",
+            "risk_level": "Info",
+            "finding": "Service Info: OSs: Linux, Windows; CPE: cpe:/o:linux:linux_kernel, cpe:/o:microsoft:windows"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [750510] /test.php: Output from the phpinfo() function was found."
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [001406] /server-status: The mod_status module reveals Apache information. See: https://httpd.apache.org/docs/2.4/mod/mod_status.html"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [001642] /demo/: This might be interesting."
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [002989] /test.php: PHP is installed, and a test script which runs phpinfo() was found. This gives a lot of system information. See: CWE-552"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [750510] /info.php: Output from the phpinfo() function was found."
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [002989] /info.php: PHP is installed, and a test script which runs phpinfo() was found. This gives a lot of system information. See: CWE-552"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [005170] /info.php?file=https://cirt.net/public/rfiinc.txt: Remote File Inclusion (RFI) from RSnake's RFI list. See: https://gist.github.com/mubix/5d269c686584875015a2"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [006425] /test.php: This might be interesting."
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [007342] /: X-Frame-Options header is deprecated and was replaced with the Content-Security-Policy HTTP header with the frame-ancestors directive. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ [007352] /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ 8115 requests: 16 errors and 17 items reported on the remote host"
+        },
+        {
+            "scanner": "NIKTO",
+            "host": "192.168.153.143",
+            "port": "80",
+            "protocol": "tcp",
+            "state": "open",
+            "service": "Apache/2.4.66 (Debian)",
+            "risk_level": "Medium",
+            "finding": "+ 1 host(s) tested"
+        }
+    ]
+}
